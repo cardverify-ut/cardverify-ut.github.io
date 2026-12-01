@@ -1,48 +1,59 @@
-﻿// ۱. تعریف اطلاعات کاربران بر اساس ID آن‌ها
-const usersData = {
-    "713DCFDB-8D43-4915-B19E-02B2FB02FE43": {
-        validation: "معتبر است",
-        fullname: "نام و نام خانوادگی کاربر اول",
-        degree: "کارشناسی ارشد",
-        field: "مهندسی کامپیوتر",
-        stid: "810100001",
-        photo: "images/user1.jpg"
+﻿const validation = document.querySelector('.validation');
+const fullName = document.querySelector('.fullname');
+const degree = document.querySelector('.degree');
+const field = document.querySelector('.field');
+const studentImg = document.querySelector('.student-img');
+const studentId = document.querySelector('.stid');
+const errorMessage = document.querySelector('.error-message');
+const container = document.querySelector('.container');
+
+// لیست اطلاعات افراد بر اساس ID
+const studentsDatabase = {
+    "713DCFDB-8D43-4915-B19E-01B2FB02FE73": {
+        firstName: "اميرحسام",
+        lastName: "جعفري راد",
+        educationDegreeName: "كارشناسي ارشد ناپيوسته",
+        educationFieldName: "مهندسي برق گرايش مدارهاي مجتمع الكترونيك",
+        studentNumber: "810104300",
+        image: "images/user1.jpg", // عکس نفر اول در پوشه images
+        isActive: true
     },
-    "USER-2-ID-HERE": {
-        validation: "معتبر است",
-        fullname: "نام و نام خانوادگی کاربر دوم",
-        degree: "دکتری",
-        field: "مهندسی برق",
-        stid: "810100002",
-        photo: "images/user2.jpg"
+    "713DCFDB-8D43-4915-B19E-02B2FB02FE43": {
+        firstName: "نام نفر دوم",
+        lastName: "نام خانوادگی",
+        educationDegreeName: "كارشناسي ارشد",
+        educationFieldName: "نام رشته تحصیلی",
+        studentNumber: "810100000",
+        image: "images/user2.jpg", // عکس نفر دوم در پوشه images
+        isActive: true
     }
 };
 
-// ۲. خواندن id از آدرس صفحه (URL)
-const urlParams = new URLSearchParams(window.location.search);
-const userId = urlParams.get('id');
+// خواندن مقدار id از آدرس مرورگر
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id');
 
-// ۳. پیدا کردن المان‌های تمپلیت در HTML
-const errorMsg = document.querySelector('.error-message');
-const container = document.querySelector('.container');
+if (id && studentsDatabase[id]) {
+    const data = studentsDatabase[id];
 
-// ۴. بررسی وجود کاربر و پر کردن تمپلیت
-if (userId && usersData[userId]) {
-    const user = usersData[userId];
+    fullName.textContent = data.firstName + " " + data.lastName;
+    degree.textContent = `دانشجوی ${data.educationDegreeName}`;
+    field.textContent = `رشته ${data.educationFieldName}`;
+    studentImg.src = data.image;
+    studentId.textContent = data.studentNumber;
 
-    // مخفی کردن پیام خطا و نمایش کارت
-    if (errorMsg) errorMsg.style.display = 'none';
-    if (container) container.style.display = 'block';
+    if (data.isActive) {
+        validation.innerHTML = '"این کارت معتبر است"';
+        validation.style.color = 'rgb(18, 165, 18)';
+    } else {
+        validation.innerHTML = '"این کارت نامعتبر است"';
+        validation.style.color = 'red';
+    }
 
-    // جایگذاری اطلاعات کاربر در کلاس‌های تمپلیت
-    document.querySelector('.validation').textContent = user.validation;
-    document.querySelector('.fullname').textContent = user.fullname;
-    document.querySelector('.degree').textContent = user.degree;
-    document.querySelector('.field').textContent = user.field;
-    document.querySelector('.stid').textContent = user.stid;
-    document.querySelector('.student-img').src = user.photo;
+    container.style.opacity = 1;
+    errorMessage.style.opacity = 0;
 } else {
-    // اگر ID اشتباه بود یا وجود نداشت، پیام خطای خود تمپلیت نمایش داده شود
-    if (container) container.style.display = 'none';
-    if (errorMsg) errorMsg.style.display = 'block';
+    // نمایش پیام خطا در صورتی که id در لیست نباشد یا وارد نشده باشد
+    container.style.opacity = 0;
+    errorMessage.style.opacity = 1;
 }
