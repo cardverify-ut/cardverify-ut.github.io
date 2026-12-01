@@ -10,19 +10,19 @@ const container = document.querySelector('.container');
 // لیست اطلاعات افراد بر اساس ID
 const studentsDatabase = {
     "713DCFDB-8D43-4915-B19E-01B2FB02FE73": {
-        firstName: "اميرحسام",
-        lastName: "جعفري راد",
+        firstName: "مانا",
+        lastName: "محمدی",
         educationDegreeName: "كارشناسي ارشد ناپيوسته",
         educationFieldName: "مهندسي برق گرايش مدارهاي مجتمع الكترونيك",
-        studentNumber: "810104300",
+        studentNumber: "810105280",
         image: "images/user1.jpg", // عکس نفر اول در پوشه images
         isActive: true
     },
     "713DCFDB-8D43-4915-B19E-02B2FB02FE43": {
-        firstName: "نام نفر دوم",
+        firstName: "روژینا",
         lastName: "نام خانوادگی",
-        educationDegreeName: "كارشناسي ارشد",
-        educationFieldName: "نام رشته تحصیلی",
+        educationDegreeName: "كارشناسي ارشد ناپيوسته",
+        educationFieldName: "مهندسي برق گرايش مدارهاي مجتمع الكترونيك",
         studentNumber: "810100000",
         image: "images/user2.jpg", // عکس نفر دوم در پوشه images
         isActive: true
